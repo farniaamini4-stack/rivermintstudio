@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f0">
+<meta name="description" content="Rivermint Studio designs and builds thoughtful websites for ambitious independent businesses.">
+<title>Rivermint Studio — Websites for what’s next</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f6f0;--ink:#172b28;--line:#dce1d7;--green:#294b42;--deep:#172e29;--lime:#d9ed86;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope','DM Sans',Arial,sans-serif;--max:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:var(--deep)}
+
+/* arrow icon (no emoji) */
+.arr{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-left:8px;background:currentColor;transition:transform .25s;
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
+.arr.r{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+a:hover .arr{transform:translate(3px,-3px)}a:hover .arr.r{transform:translateX(4px)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#7b9b37,var(--lime));transform:scaleX(0);transform-origin:left;z-index:50}
+.announcement{height:34px;background:var(--deep);color:#e5eadf;padding:0 max(5vw,24px);display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #d9ed8620;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #d9ed8600}}
+.announcement-right{margin-left:auto;color:#aab7a9}
+.site-header{height:82px;padding:0 max(5vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f5f6f0ed;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:40;transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 10px 30px #172b2812}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--deep);display:grid;place-items:center;transition:transform .5s}
+.brand:hover .brand-mark{transform:rotate(180deg)}
+.brand-mark svg{width:27px;height:27px;fill:none;stroke:var(--lime);stroke-width:2.1;stroke-linecap:round}
+.brand-name{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.07em}
+.brand-name span{font-weight:500;color:#78837a;margin-left:3px}
+.primary-nav{display:flex;align-items:center;gap:34px;font-size:12px;font-weight:600;color:#59645d}
+.primary-nav>a:not(.nav-cta){position:relative}
+.primary-nav>a:not(.nav-cta):after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1.5px;background:#7b9b37;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.primary-nav>a:not(.nav-cta):hover:after{transform:scaleX(1)}
+.nav-cta{padding:13px 17px;border:1px solid #bdc8b9;border-radius:3px;transition:.25s}
+.nav-cta:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.menu-toggle{display:none;background:none;border:0;padding:8px}
+.menu-toggle span{display:block;width:24px;height:1.5px;background:var(--ink);margin:6px}
+.section-shell{width:min(var(--max),90%);margin-inline:auto}
+
+/* hero */
+.hero{min-height:680px;display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:6%;padding-top:65px;padding-bottom:72px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.16em;font-weight:700;color:#738078}
+.eyebrow-line{width:26px;height:1px;background:#a4b09f}
+.hero h1{font-family:var(--display);font-size:clamp(62px,7vw,100px);letter-spacing:-.085em;line-height:.96;font-weight:600;margin:27px 0 24px}
+h1 em,h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.07em;color:#78923c}
+.hero-copy>*{animation:up .9s both cubic-bezier(.2,.7,.2,1)}
+.hero-copy>*:nth-child(2){animation-delay:.1s}.hero-copy>*:nth-child(3){animation-delay:.2s}.hero-copy>*:nth-child(4){animation-delay:.3s}.hero-copy>*:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.hero-lede{font-size:15px;line-height:1.85;color:#657169;max-width:455px}
+.hero-actions{display:flex;align-items:center;gap:26px;margin-top:31px;flex-wrap:wrap}
+.button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;padding:16px 20px;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:2px;transition:transform .25s,box-shadow .25s}
+.button:hover{transform:translateY(-3px);box-shadow:0 14px 28px #172e2930}
+.button:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);transition:left .6s}
+.button:hover:after{left:130%}
+.button-dark{background:var(--deep);color:#fff}
+.button-lime{background:var(--lime);color:#1d3028}
+.text-link{font-size:11px;font-weight:700;border-bottom:1px solid #aeb9a8;padding-bottom:5px;transition:color .2s,border-color .2s}
+.text-link:hover{color:#7b9b37;border-color:#7b9b37}
+.hero-footnote{display:flex;align-items:center;gap:11px;margin-top:62px;font-size:10px;line-height:1.55;color:#8a948b}
+.hero-footnote strong{color:#42524a;font-weight:600}
+.mini-avatar{width:29px;height:29px;border:1px solid #c8d0c3;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:16px;color:var(--green)}
+.hero-art{position:relative;min-height:495px;display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#d9ed8680,transparent 68%);filter:blur(20px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+.art-orbit{position:absolute;border:1px solid #d3dbc9;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:490px;height:320px;animation:spin 40s linear infinite}
+.orbit-two{width:560px;height:390px;transform:rotate(24deg);animation:spin 55s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.browser-card{position:relative;width:min(100%,510px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 28px 65px #263e3022;z-index:2;overflow:hidden;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-14px)}}
+.browser-top{height:35px;background:#f3f4ef;border-bottom:1px solid #e5e8e1;display:flex;align-items:center;padding:0 12px;gap:15px}
+.browser-dots{display:flex;gap:4px}.browser-dots i{width:5px;height:5px;background:#c7cec4;border-radius:50%}
+.browser-address{font-size:7px;color:#9aa39a;background:#fff;border:1px solid #e5e8e1;border-radius:3px;padding:4px 38px;margin:auto}
+.browser-content{padding:19px 24px 15px}
+.mock-nav{display:flex;align-items:center;justify-content:space-between;font-size:7px;color:#7e877e;letter-spacing:.12em}
+.mock-nav b{font-family:var(--display);font-size:12px;letter-spacing:-.06em;color:#263d33}
+.mock-kicker{font-size:7px;letter-spacing:.19em;color:#829075;margin-top:39px}
+.mock-headline{font-family:var(--display);font-size:clamp(32px,4vw,48px);letter-spacing:-.09em;line-height:.95;color:#263c32;margin-top:9px}
+.mock-headline i{font-family:var(--serif);font-weight:400;color:#8fa34e}
+.mock-sub{font-size:8px;color:#778178;margin-top:9px}
+.mock-image{height:147px;background:#e6e9db;margin-top:18px;position:relative;overflow:hidden}
+.mock-sun{position:absolute;width:90px;height:90px;border-radius:50%;background:#c9d18b;right:60px;top:15px;animation:sun 6s ease-in-out infinite}
+@keyframes sun{50%{transform:translateY(12px)}}
+.mock-arch{position:absolute;bottom:-17px;border-radius:90px 90px 0 0}
+.arch-one{height:112px;width:78px;background:#a8b29a;right:145px}.arch-two{height:83px;width:66px;background:#6c8069;right:91px}
+.mock-leaf{position:absolute;width:68px;height:22px;border-radius:100% 0 100% 0;background:#7b916d;transform:rotate(-38deg)}
+.leaf-one{left:30px;bottom:40px}.leaf-two{left:63px;bottom:68px;transform:rotate(26deg);background:#9da981}
+.mock-bottom{display:flex;justify-content:space-between;margin-top:13px;font-size:6px;letter-spacing:.12em;color:#859083}
+
+/* marquee */
+.marquee{background:var(--deep);color:var(--lime);overflow:hidden;white-space:nowrap;padding:20px 0;border-block:1px solid #2b4a40}
+.marquee-track{display:inline-flex;gap:38px;animation:marq 28s linear infinite;padding-left:38px}
+.marquee-track span{font-family:var(--serif);font-style:italic;font-size:26px;display:inline-flex;align-items:center;gap:38px}
+.marquee-track span:after{content:"✦";font-style:normal;font-size:13px;color:#7b9b37}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.section-space{padding-top:115px;padding-bottom:120px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:47px}
+.section-heading h2,.about-copy h2{font-family:var(--display);font-size:clamp(42px,5vw,65px);font-weight:600;letter-spacing:-.08em;line-height:1.02;margin:18px 0 0}
+.section-heading>p{max-width:290px;font-size:12px;line-height:1.8;color:#778179;margin:0 0 7px}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px 25px;align-items:start}
+.project-card{display:block;min-width:0}
+.project-large{grid-row:span 2}
+.project-visual{position:relative;overflow:hidden;min-height:300px;display:grid;place-items:center;transition:box-shadow .4s}
+.project-large .project-visual{min-height:465px}
+.project-card:hover .project-visual{box-shadow:0 26px 55px #263e3030}
+.project-visual>div:not(.visual-label){transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-visual>div:not(.visual-label){transform:translateY(-8px) scale(1.025)}
+.visual-label{position:absolute;top:18px;left:18px;z-index:4;font-size:8px;letter-spacing:.13em;font-weight:700;color:#68756b;display:flex;align-items:center;gap:7px}
+.visual-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#7b9b37;animation:pulse 2s infinite}
+.visual-index{position:absolute;right:17px;bottom:15px;font-size:8px;letter-spacing:.12em;color:#65736a}
+.visual-barber{background:#d8d9d0}.visual-hospitality{background:#e2e1d3}.visual-garage{background:#cfd3d0}
+.barber-window{width:79%;height:76%;background:#1d2522;color:#f1eee4;position:relative;padding:17px 19px;box-shadow:0 18px 40px #172b2830;overflow:hidden}
+.barber-top,.garage-top{display:flex;justify-content:space-between;border-bottom:1px solid #59605a;padding-bottom:12px;font-size:6px;letter-spacing:.1em;color:#c4c6b8}
+.barber-top span:first-child,.garage-top span:first-child{font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:-.05em}
+.barber-copy,.garage-copy{position:relative;z-index:2;margin-top:40px;width:62%}
+.barber-copy small,.garage-copy small{font-size:6px;letter-spacing:.18em;color:#b8c18d}
+.barber-copy strong,.garage-copy strong{display:block;font-family:var(--display);font-size:clamp(24px,3vw,40px);line-height:.96;letter-spacing:-.08em;margin:12px 0}
+.barber-copy strong i,.garage-copy strong i{font-family:var(--serif);font-weight:400;color:#d4e68a}
+.barber-copy>span,.garage-copy>span{display:block;font-size:7px;color:#c2c6bb}
+.barber-copy>b,.garage-copy>b{display:inline-block;margin-top:19px;padding:10px 12px;background:var(--lime);color:#1b2b26;font-size:6px;letter-spacing:.1em}
+.barber-portrait{position:absolute;right:0;bottom:0;width:44%;height:78%;background:#8c9585;overflow:hidden}
+.portrait-head{position:absolute;top:10%;left:33%;width:35%;height:35%;background:#bd9275;border-radius:48% 48% 43% 43%;z-index:2}
+.portrait-head:before{content:"";position:absolute;left:-4%;top:-9%;width:108%;height:42%;background:#2b2924;border-radius:50% 50% 30% 30%}
+.portrait-body{position:absolute;bottom:-22%;left:10%;width:83%;height:64%;background:#303a33;border-radius:48% 48% 0 0}
+.portrait-chair{position:absolute;bottom:0;left:0;width:100%;height:10%;background:#bdc1aa}
+.barber-bottom,.garage-bottom{position:absolute;left:19px;bottom:13px;font-size:5px;letter-spacing:.12em;color:#9ba397;z-index:3}
+.cafe-poster{width:65%;height:82%;background:#e8e3d4;position:relative;padding:22px;color:#3a493e;box-shadow:0 16px 30px #4c514022;overflow:hidden}
+.cafe-poster>span{font-size:6px;letter-spacing:.18em}
+.cafe-poster strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,45px);line-height:.85;margin-top:27px;position:relative;z-index:2}
+.cafe-poster strong i{color:#8e9b71}
+.coffee-cup{position:absolute;width:105px;height:90px;border-radius:0 0 45% 45%;background:#c3a27c;right:16%;bottom:15%;transform:rotate(-9deg);box-shadow:inset -12px 0 14px #80624730}
+.coffee-cup:before{content:"";position:absolute;top:-8px;left:-3px;width:111px;height:20px;background:#e8d8bd;border-radius:50%}
+.coffee-liquid{position:absolute;top:-3px;left:7px;width:91px;height:12px;background:#5a3d2c;border-radius:50%;z-index:2}
+.cup-handle{position:absolute;right:-30px;top:13px;width:40px;height:44px;border:8px solid #b18f6d;border-left:0;border-radius:0 50% 50% 0}
+.cafe-poster small{position:absolute;bottom:17px;left:22px;font-size:6px;letter-spacing:.12em}
+.garage-window{width:80%;height:78%;background:#1f2528;color:#f1f3ee;position:relative;padding:18px 19px;box-shadow:0 18px 40px #11191c33;overflow:hidden}
+.garage-copy{margin-top:34px}
+.garage-wheel{position:absolute;right:-9%;bottom:-14%;width:52%;aspect-ratio:1;border-radius:50%;background:#2c3438;border:10px solid #11161a;box-shadow:inset 0 0 0 6px #3b454a;animation:spin 14s linear infinite}
+.garage-wheel:before{content:"";position:absolute;inset:22%;border-radius:50%;background:#5b676c;box-shadow:inset 0 0 0 7px #7d8a8f}
+.garage-wheel:after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--lime)}
+.project-meta{margin-top:17px}
+.project-type{font-size:8px;letter-spacing:.12em;color:#89938a;font-weight:700}
+.project-meta h3{font-family:var(--display);font-size:22px;letter-spacing:-.06em;margin:6px 0 0;font-weight:600}
+.project-description{font-size:11px;line-height:1.7;color:#78837a;max-width:440px;margin:9px 0 0}
+.visit-link{display:inline-block;margin-top:12px;font-size:10px;font-weight:700;border-bottom:1px solid #aeb9a8;padding-bottom:4px;transition:color .2s,border-color .2s}
+.project-card:hover .visit-link{color:#7b9b37;border-color:#7b9b37}
+.work-note{font-size:9px;line-height:1.6;color:#89948a;margin:35px 0 0}
+
+/* services */
+.services-section{background:var(--deep);color:#f1f3eb}
+.eyebrow-light{color:#aab8a8}.eyebrow-light .eyebrow-line{background:#839482}
+.services-heading h2 em{color:var(--lime)}
+.services-heading>p{color:#a8b5a9}
+.services-grid{border-top:1px solid #40554a;display:grid;grid-template-columns:1fr 1fr}
+.service-item{display:grid;grid-template-columns:35px 1fr;gap:17px;padding:28px 18px 30px 0;border-bottom:1px solid #40554a;min-height:178px;transition:background .35s}
+.service-item:hover{background:#ffffff08}
+.service-item:nth-child(odd){padding-right:40px}
+.service-item:nth-child(even){padding-left:35px;border-left:1px solid #40554a}
+.service-number{font-size:9px;color:#a9ba8a;padding-top:7px}
+.service-item h3{font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:-.05em;margin:0 0 10px;transition:color .3s}
+.service-item:hover h3{color:var(--lime)}
+.service-item p{font-size:11px;line-height:1.8;color:#b2bdb2;max-width:360px;margin:0}
+.service-tags{display:block;margin-top:18px;font-size:7px;letter-spacing:.12em;color:#91a18e}
+
+/* process */
+.approach-section{padding-bottom:115px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.process-step{padding:22px 22px 0 0;position:relative}
+.process-step+.process-step{padding-left:24px;border-left:1px solid var(--line)}
+.process-step:before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:#7b9b37;transition:width .6s}
+.process-step:hover:before{width:100%}
+.process-step>span{display:block;font-family:var(--serif);font-style:italic;font-size:44px;color:#c3cfb0;margin-bottom:6px;transition:color .3s}
+.process-step:hover>span{color:#7b9b37}
+.process-step h3{font-family:var(--display);font-size:18px;letter-spacing:-.04em;margin:0 0 8px}
+.process-step p{font-size:10px;line-height:1.8;color:#7b867d;margin:0;max-width:205px}
+
+/* about */
+.about-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:12%;align-items:center;padding-top:15px;padding-bottom:135px}
+.about-mark{min-height:330px;display:grid;place-items:center;position:relative;background:#e9ede3}
+.about-mark-inner{width:220px;height:220px;border-radius:50%;background:#dce6cf;display:grid;place-items:center;position:relative}
+.about-mark-inner>span{font-family:var(--serif);font-size:120px;color:#5a7353;font-style:italic;z-index:2}
+.about-mark-inner svg{position:absolute;width:100%;height:100%;fill:none;stroke:#9caf8a;stroke-width:1;animation:spin 30s linear infinite}
+.about-caption{position:absolute;bottom:19px;left:20px;font-size:7px;line-height:1.5;letter-spacing:.16em;color:#778576}
+.about-copy h2{margin-bottom:22px}
+.about-copy>p{font-size:12px;line-height:1.9;color:#778179;max-width:530px}
+.about-copy .about-lede{font-size:15px;color:#43554a;line-height:1.75}
+.about-copy .text-link{display:inline-block;margin-top:18px}
+
+/* contact */
+.contact-section{background:#1b342e;color:#f4f4eb;overflow:hidden;position:relative}
+.contact-section:before{content:"";position:absolute;width:520px;height:520px;right:-120px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,#d9ed8638,transparent 65%)}
+.contact-inner{position:relative;padding-top:92px;padding-bottom:95px}
+.contact-inner h2{font-family:var(--display);font-size:clamp(52px,7vw,88px);line-height:.96;letter-spacing:-.09em;font-weight:500;margin:24px 0 18px;position:relative;z-index:1}
+.contact-inner h2 em{color:var(--lime)}
+.contact-inner>p{font-size:12px;line-height:1.8;color:#b6c1b6;max-width:390px;margin-bottom:28px}
+.contact-footnote{display:block;font-family:var(--serif);font-style:italic;color:#aab7a8;font-size:13px;margin-top:18px}
+.contact-decoration{position:absolute;right:3%;top:-75px;font-family:var(--serif);font-size:420px;line-height:1;color:#ffffff08;pointer-events:none}
+.site-footer{padding-top:38px;padding-bottom:20px}
+.footer-brand .brand-mark{width:31px;height:31px}.footer-brand .brand-name{font-size:15px}
+.site-footer>p{font-family:var(--serif);font-style:italic;color:#7b887c;font-size:14px;margin:17px 0 32px}
+.footer-bottom{border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:20px;color:#89938a;font-size:8px;letter-spacing:.04em}
+.footer-bottom a{color:#4e6254}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+.hero{grid-template-columns:1fr 1fr;gap:3%;min-height:590px}.hero h1{font-size:70px}.hero-art{min-height:420px}
+.orbit-one,.orbit-two{scale:.8}.browser-content{padding:15px}.mock-image{height:120px}
+.work-grid{gap:40px 20px}.project-large .project-visual{min-height:400px}.about-section{gap:7%}}
+@media(max-width:700px){
+.announcement{font-size:8px;padding:0 5%;letter-spacing:.07em}.announcement-right{display:none}
+.site-header{height:70px}.menu-toggle{display:block;z-index:42}
+.primary-nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:22px 5% 28px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}
+.primary-nav.open{display:flex}.primary-nav a{font-size:14px}.nav-cta{text-align:center}
+.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:55px;padding-bottom:55px;gap:15px}
+.hero h1{font-size:clamp(62px,16vw,86px)}.hero-lede{font-size:14px}.hero-footnote{margin-top:38px}
+.hero-art{min-height:380px}.browser-card{width:90%}.orbit-one,.orbit-two{scale:.65}.hero-art:before{width:300px;height:300px}
+.marquee-track span{font-size:21px}
+.section-space{padding-top:78px;padding-bottom:82px}
+.section-heading{display:block;margin-bottom:32px}.section-heading h2,.about-copy h2{font-size:48px}.section-heading>p{margin-top:18px}
+.work-grid{grid-template-columns:1fr;gap:38px}.project-large{grid-row:auto}
+.project-large .project-visual{min-height:360px}.project-visual{min-height:300px}
+.barber-window,.garage-window{width:84%;height:78%;padding:14px}
+.barber-copy{width:59%;margin-top:24px}.garage-copy{margin-top:26px;width:62%}
+.barber-copy small,.garage-copy small{font-size:5px;letter-spacing:.09em;white-space:nowrap}
+.barber-copy strong,.garage-copy strong{font-size:clamp(22px,6.1vw,28px);line-height:.94;letter-spacing:-.09em;margin:9px 0}
+.barber-copy>span,.garage-copy>span{font-size:6px;max-width:145px}
+.barber-copy>b,.garage-copy>b{margin-top:12px;padding:8px;font-size:5px;letter-spacing:.06em;white-space:nowrap}
+.barber-portrait{width:37%;height:72%}.barber-bottom,.garage-bottom{left:14px;bottom:10px;font-size:4.5px}
+.cafe-poster{width:72%;padding:18px}.cafe-poster strong{font-size:30px;margin-top:22px}
+.coffee-cup{width:78px;height:68px;right:9%;bottom:12%}.coffee-cup:before{width:84px;left:-3px}.coffee-liquid{width:64px}
+.cup-handle{width:28px;height:32px;right:-22px;border-width:6px}
+.services-grid{grid-template-columns:1fr}
+.service-item,.service-item:nth-child(odd),.service-item:nth-child(even){padding:24px 0;grid-template-columns:28px 1fr;border-left:0}
+.process-grid{grid-template-columns:1fr 1fr;row-gap:30px}
+.process-step{padding:20px 14px 0 0}.process-step:nth-child(odd){border-left:0;padding-left:0}.process-step:nth-child(even){padding-left:18px}
+.about-section{grid-template-columns:1fr;gap:40px;padding-top:0;padding-bottom:80px}
+.about-mark{min-height:270px}.about-mark-inner{width:180px;height:180px}.about-mark-inner>span{font-size:100px}
+.contact-inner{padding-top:70px;padding-bottom:75px}.contact-inner h2{font-size:clamp(54px,13vw,74px)}
+.contact-decoration{font-size:270px;right:-7%;top:20px}
+.footer-bottom{flex-wrap:wrap;line-height:1.6}.footer-bottom span:last-child{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const btn=document.querySelector('.menu-toggle'),nav=document.querySelector('.primary-nav');
+if(btn&&nav){
+ btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(o));btn.setAttribute('aria-label',o?'Close navigation':'Open navigation')});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+}
+const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+const bar=document.getElementById('bar'),head=document.querySelector('.site-header');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';head.classList.toggle('scrolled',scrollY>10)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const t=document.querySelectorAll('.project-card,.service-item,.process-step,.about-copy,.about-mark,.section-heading');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});
+ t.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+}
+});
+</script>
+</head>
+<body>
+<div id="bar"></div>
+<div class="announcement"><span class="dot"></span>Independent web design &amp; development studio<span class="announcement-right">Working worldwide</span></div>
+
+<header class="site-header" id="top">
+ <a class="brand" href="#top" aria-label="Rivermint Studio home">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M7 10.5C13.5 10.5 14.5 16 21 16s7.5-5.5 14-5.5"/><path d="M7 21c6.5 0 7.5 5.5 14 5.5S28.5 21 35 21"/><path d="M7 31.5C13.5 31.5 14.5 26 21 26s7.5 5.5 14 5.5"/></svg></span>
+  <span class="brand-name">rivermint<span>studio</span></span>
+ </a>
+ <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+ <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Approach</a><a href="#about">About</a>
+  <a class="nav-cta" href="#contact">Start a project <i class="arr r"></i></a>
+ </nav>
+</header>
+
+<main>
+<section class="hero section-shell">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="eyebrow-line"></span> SMALL STUDIO. BIG-PICTURE THINKING.</div>
+  <h1>Websites for<br>what’s <em>next.</em></h1>
+  <p class="hero-lede">We design and build thoughtful digital experiences that help independent businesses look their best and move forward with confidence.</p>
+  <div class="hero-actions">
+   <a class="button button-dark" href="#work">Explore selected work <i class="arr r"></i></a>
+   <a class="text-link" href="#contact">Have a project in mind? <i class="arr r"></i></a>
+  </div>
+  <div class="hero-footnote"><span class="mini-avatar">R.</span><span>Independent by design.<br><strong>Collaborative by nature.</strong></span></div>
+ </div>
+ <div class="hero-art" aria-label="Abstract website design preview">
+  <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+  <div class="browser-card">
+   <div class="browser-top"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-address">your-next-chapter.com</div></div>
+   <div class="browser-content">
+    <div class="mock-nav"><b>FIELDNOTE.</b><small>STUDIO&nbsp;&nbsp; ABOUT&nbsp;&nbsp; JOURNAL</small></div>
+    <div class="mock-kicker">A NEW KIND OF EVERYDAY</div>
+    <div class="mock-headline">Make room<br>for <i>better.</i></div>
+    <div class="mock-sub">Good things happen when the details feel right.</div>
+    <div class="mock-image"><div class="mock-sun"></div><div class="mock-arch arch-one"></div><div class="mock-arch arch-two"></div><div class="mock-leaf leaf-one"></div><div class="mock-leaf leaf-two"></div></div>
+    <div class="mock-bottom"><span>MADE WITH INTENTION</span><span>SCROLL TO EXPLORE</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+ <span>Strategy</span><span>Design</span><span>Development</span><span>Detail</span><span>Strategy</span><span>Design</span><span>Development</span><span>Detail</span>
+ <span>Strategy</span><span>Design</span><span>Development</span><span>Detail</span><span>Strategy</span><span>Design</span><span>Development</span><span>Detail</span>
+</div></div>
+
+<section class="work-section section-shell section-space" id="work">
+ <div class="section-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> A FEW THINGS WE’RE MAKING</div><h2>Selected <em>work.</em></h2></div>
+  <p>Purposeful websites, shaped around the people and businesses they serve.</p>
+ </div>
+ <div class="work-grid">
+  <a class="project-card project-large" href="https://aj-barbershop.netlify.app" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual visual-barber">
+    <div class="visual-label">LIVE DEMO</div>
+    <div class="barber-window">
+     <div class="barber-top"><span>AJ’S BARBERS</span><span>MENU&nbsp;&nbsp; ABOUT&nbsp;&nbsp; BOOK</span></div>
+     <div class="barber-copy"><small>THE MODERN BARBER EXPERIENCE</small><strong>GOOD CUT.<br><i>GOOD ENERGY.</i></strong><span>Sharp details. No shortcuts.</span><b>BOOK YOUR CHAIR</b></div>
+     <div class="barber-portrait"><div class="portrait-head"></div><div class="portrait-body"></div><div class="portrait-chair"></div></div>
+     <div class="barber-bottom">WEST LONDON&nbsp;&nbsp; / &nbsp;&nbsp; EST. FOR THE EVERYDAY</div>
+    </div>
+    <span class="visual-index">01 / 03</span>
+   </div>
+   <div class="project-meta"><span class="project-type">LOCAL SERVICES · LIVE DEMO</span><h3>AJ’s Barbers</h3></div>
+   <p class="project-description">A confident digital home for a neighbourhood barbershop, designed to turn discovery into bookings.</p>
+   <span class="visit-link">Visit live demo <i class="arr"></i></span>
+  </a>
+
+  <a class="project-card" href="https://no46-cafe.netlify.app" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual visual-hospitality">
+    <div class="visual-label">LIVE DEMO</div>
+    <div class="cafe-poster">
+     <span>GOOD MORNING, SLOWLY.</span>
+     <strong>NO<br><i>46</i></strong>
+     <div class="coffee-cup"><div class="coffee-liquid"></div><div class="cup-handle"></div></div>
+     <small>COFFEE · COMPANY · COMMUNITY</small>
+    </div>
+    <span class="visual-index">02 / 03</span>
+   </div>
+   <div class="project-meta"><span class="project-type">HOSPITALITY · LIVE DEMO</span><h3>No46 Café</h3></div>
+   <p class="project-description">A warm café website with welcoming storytelling, a clear menu and an easy local presence.</p>
+   <span class="visit-link">Visit live demo <i class="arr"></i></span>
+  </a>
+
+  <a class="project-card" href="https://ingo-garage.netlify.app" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual visual-garage">
+    <div class="visual-label">LIVE DEMO</div>
+    <div class="garage-window">
+     <div class="garage-top"><span>INGO’S GARAGE</span><span>SERVICES&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span></div>
+     <div class="garage-copy"><small>CAR REPAIR &amp; SERVICE</small><strong>HONEST WORK.<br><i>FAIR PRICES.</i></strong><span>Your car in good hands.</span><b>BOOK AN APPOINTMENT</b></div>
+     <div class="garage-wheel"></div>
+     <div class="garage-bottom">LINDENHOLZHAUSEN&nbsp;&nbsp; / &nbsp;&nbsp; GERMANY</div>
+    </div>
+    <span class="visual-index">03 / 03</span>
+   </div>
+   <div class="project-meta"><span class="project-type">AUTOMOTIVE · LIVE DEMO</span><h3>Ingo’s Garage</h3></div>
+   <p class="project-description">A professional, trustworthy website for a local car repair shop, built to turn visitors into appointments.</p>
+   <span class="visit-link">Visit live demo <i class="arr"></i></span>
+  </a>
+ </div>
+ <p class="work-note">Demo projects are independent design explorations and are not commissioned by or affiliated with the businesses referenced.</p>
+</section>
+
+<section class="services-section section-space" id="services">
+ <div class="section-shell">
+  <div class="section-heading services-heading">
+   <div><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> WHAT WE CAN DO TOGETHER</div><h2>Good design.<br><em>Useful by nature.</em></h2></div>
+   <p>From the first idea to the final detail, we make the digital side of your business feel clear, considered and easy to use.</p>
+  </div>
+  <div class="services-grid">
+   <article class="service-item"><span class="service-number">01</span><div><h3>Business websites</h3><p>Credible, easy-to-navigate websites that explain what you do and give the right people a reason to get in touch.</p><span class="service-tags">WEBSITE DESIGN · DEVELOPMENT · RESPONSIVE</span></div></article>
+   <article class="service-item"><span class="service-number">02</span><div><h3>E-commerce</h3><p>Thoughtful online stores that make products shine and help customers move from browsing to buying.</p><span class="service-tags">ONLINE STORES · PRODUCT PAGES · UX</span></div></article>
+   <article class="service-item"><span class="service-number">03</span><div><h3>Landing pages</h3><p>Focused pages for a launch, campaign or service, built around one clear message and one meaningful next step.</p><span class="service-tags">CAMPAIGNS · LEAD GENERATION · LAUNCHES</span></div></article>
+   <article class="service-item"><span class="service-number">04</span><div><h3>Website refresh</h3><p>A more useful, more polished experience for a website that no longer reflects the quality of your business.</p><span class="service-tags">REDESIGN · CONTENT STRUCTURE · POLISH</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="approach-section section-shell section-space" id="process">
+ <div class="section-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> A SIMPLE WAY OF WORKING</div><h2>From first thought<br>to <em>finished site.</em></h2></div>
+  <p>No mystery process. Just good communication, thoughtful decisions and steady progress.</p>
+ </div>
+ <div class="process-grid">
+  <article class="process-step"><span>01</span><h3>Discover</h3><p>We get to know your business, your audience and what a successful website needs to do.</p></article>
+  <article class="process-step"><span>02</span><h3>Shape</h3><p>We map the experience, establish the visual direction and make the important decisions early.</p></article>
+  <article class="process-step"><span>03</span><h3>Build</h3><p>We bring the design to life with responsive development and care for the small details.</p></article>
+  <article class="process-step"><span>04</span><h3>Launch</h3><p>We check, refine and help get your new website ready to meet the world.</p></article>
+ </div>
+</section>
+
+<section class="about-section section-shell section-space" id="about">
+ <div class="about-mark">
+  <div class="about-mark-inner"><span>R</span><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="77"/><circle cx="90" cy="90" r="62"/><path d="M35 74c24 0 26 22 55 22s31-22 55-22M35 105c24 0 26-22 55-22s31 22 55 22"/></svg></div>
+  <span class="about-caption">INDEPENDENT<br>BY DESIGN</span>
+ </div>
+ <div class="about-copy">
+  <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT US</div>
+  <h2>Small studio.<br><em>Personal attention.</em></h2>
+  <p class="about-lede">Rivermint Studio is an independent web design and development studio built around a simple idea: a good website should feel as considered as the business behind it.</p>
+  <p>We bring design and development together to create clear, useful and distinctive digital experiences for independent businesses. No unnecessary noise. No one-size-fits-all thinking. Just a thoughtful process and a website made with purpose.</p>
+  <a class="text-link" href="#contact">Let’s make something useful <i class="arr r"></i></a>
+ </div>
+</section>
+
+<section class="contact-section" id="contact">
+ <div class="contact-inner section-shell">
+  <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> HAVE A GOOD ONE IN MIND?</div>
+  <h2>Let’s make your<br>next move <em>count.</em></h2>
+  <p>Tell us a little about your business and what you’d like your website to do. We’ll take it from there.</p>
+  <a class="button button-lime" href="mailto:farniaamini4@gmail.com?subject=Website%20project%20enquiry">Start a conversation <i class="arr r"></i></a>
+  <span class="contact-footnote">No pressure. Just a good place to start.</span>
+  <div class="contact-decoration">R.</div>
+ </div>
+</section>
+</main>
+
+<footer class="site-footer section-shell">
+ <a class="brand footer-brand" href="#top">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M7 10.5C13.5 10.5 14.5 16 21 16s7.5-5.5 14-5.5"/><path d="M7 21c6.5 0 7.5 5.5 14 5.5S28.5 21 35 21"/><path d="M7 31.5C13.5 31.5 14.5 26 21 26s7.5 5.5 14 5.5"/></svg></span>
+  <span class="brand-name">rivermint<span>studio</span></span>
+ </a>
+ <p>Thoughtful websites for businesses moving forward.</p>
+ <div class="footer-bottom"><span>© <span id="year"></span> Rivermint Studio. All rights reserved.</span><a href="#top">Back to top</a><span>Independent web design &amp; development</span></div>
+</footer>
+</body>
+</html>
